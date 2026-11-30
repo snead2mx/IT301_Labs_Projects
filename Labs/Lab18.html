@@ -55,14 +55,14 @@
         log.addEventListener('click', async () => {
             try {
                 const cred = await auth.signInWithEmailAndPassword(
-                    emailInput.value.trim(), passwordInput.value);
+                    email.value.trim(), pw.value);
                 const uid = cred.user.uid;
                 const userDoc = await db.collection("users").doc(uid).get();
                 const role = userDoc.data().role;
                 if (role === "faculty") {
                     window.location.href = "Lab17.html";
                 } else {
-                    window.location.href = "student.html";
+                    window.location.href = "Lab18_student.html";
                 }
             } catch (error) {
                 message.textContent = "Login failed. Check your details.";
