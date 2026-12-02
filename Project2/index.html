@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        html {
+            background-color: papayawhip;
+            color: rgb(167, 0, 56);
+            display: flex;
+            flex-flow: column flow;
+            justify-content: center;
+        }
+
+        header {
+            padding: 15px;
+        }
+
+        section {
+            background-color: rgba(238, 138, 176, 0.76);
+            width: 500px;
+            border-radius: 25px;
+            padding: 25px;
+            margin: 25px;
+            box-shadow: rgb(197, 97, 131) 0px 5px;
+        }
+
+        #energy {
+            color: green;
+        }
+
+        form {
+            padding: 15px;
+        }
+
+        input {
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+
+        select {
+            background-color: gold;
+            width: 250px;
+            border: none;
+            padding: 10px;
+            border-radius: 25px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            box-shadow: darkgoldenrod 0px 5px;
+        }
+
+        button {
+            background-color: rgb(255, 222, 73);
+            padding: 10px;
+            border: none;
+            border-radius: 50px;
+            box-shadow: darkgoldenrod 0px 5px;
+        }
+
+        button:hover {
+            background-color: goldenrod;
+        }
+
+        input[type="text"] {
+            background-color: honeydew;
+            width: 100%;
+            border: none;
+            border-radius: 25px;
+            padding: 5px;
+        }
+
+        input[type="radio"] {
+            margin-right: 15px;
+        }
+
+        #task_desc {
+            height: 100px;
+            text-wrap: pretty;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>
+            Weekly Activity Planner
+        </h1>
+    </header>
+    <main>
+        <section id="energy_sec">
+            <h2>Energy bar</h2>
+            <form action="#">
+                <label for="small">Select your desired energy</label><br>
+                <input type="radio" id="small" name="charge">Small<br>
+                <input type="radio" id="medium" name="charge">Medium<br>
+                <input type="radio" id="large" name="charge">Large<br>
+                <button type="button" id="energy_submit">Submit your energy</button>
+            </form>
+        </section>
+        <p id="energy_caption">Current energy unspecified</p>
+        <section id="tasks_sec">
+            <h2>Add tasks</h2>
+            <form action="#">
+                <label for="task_title">Enter a title for your task</label><br>
+                <input type="text" id="task_title"><br>
+                <label for="category_select">Select a category</label><br>
+                <select name="Category" id="category_select">
+                    <option value="Food">Food</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Service">Service</option>
+                </select><br>
+                <label for="task_desc">Enter your task description</label><br>
+                <input type="text" id="task_desc"><br>
+                <button type="button" id="task_submit">Submit your task</button>
+            </form>
+        </section>
+        <section id="saved_tasks_secs">
+            <h2>Saved tasks</h2>
+            <p id="number_tasks">0 tasks saved.</p>
+        </section>
+    </main>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+    <script src="tasks.js"></script>
+</body>
+</html>
