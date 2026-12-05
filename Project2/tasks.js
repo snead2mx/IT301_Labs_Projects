@@ -14,7 +14,11 @@ const small = document.getElementById('small');
 const medium = document.getElementById('medium');
 const large = document.getElementById('large');
 const energy_caption = document.getElementById('energy_caption');
+const task_title = document.getElementById('task_title');
+const task_desc = document.getElementById('task_desc');
+const number_tasks = document.getElementById('number_tasks');
 let energy = null;
+
 document.getElementById('energy_submit').addEventListener('click', function () {
     if (small.checked) {
         energy_caption.textContent = `You picked the small chargebar`;
@@ -31,8 +35,19 @@ document.getElementById('energy_submit').addEventListener('click', function () {
     }
 });
 
-/* push.addEventListener('click', async function (event) {
-    try {
+
+const task_submit = document.getElementById('task_submit');
+task_submit.addEventListener('submit', ()=>{
+    event.preventDefault();
+});
+
+task_submit.addEventListener('click', async function (event) {
+    if (task_title.value == '') {
+        console.log(`Pees`);
+    } else if (task_desc.value == '') {
+        console.log(`Poops`);
+    }
+    /* try {
         const docRef = await db.collection('tasks').add({
             
         });
@@ -40,5 +55,5 @@ document.getElementById('energy_submit').addEventListener('click', function () {
     } catch (error) {
         console.error("Firebase error:", error);
         alert("Could not save your data.");
-    }
-}); */
+    } */
+});

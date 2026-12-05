@@ -87,6 +87,13 @@
             height: 100px;
             text-wrap: pretty;
         }
+
+        .warning{
+            color: rgb(19, 51, 194);
+            padding: 15px;
+            font-size: small;
+            display: none;
+        }
     </style>
 </head>
 
@@ -112,7 +119,8 @@
             <h2>Add tasks</h2>
             <form action="#">
                 <label for="task_title">Enter a title for your task</label><br>
-                <input type="text" id="task_title"><br>
+                <input type="text" id="task_title" required><br>
+                <div id="empty_title" class="warning">Please add a title</div>
                 <label for="category_select">Select a category</label><br>
                 <select name="Category" id="category_select">
                     <option value="Food">Food</option>
@@ -121,7 +129,8 @@
                     <option value="Service">Service</option>
                 </select><br>
                 <label for="task_desc">Enter your task description</label><br>
-                <input type="text" id="task_desc"><br>
+                <input type="text" id="task_desc" required><br>
+                <div id="empty_desc" class="warning">Please add a description</div>
                 <button type="button" id="task_submit">Submit your task</button>
             </form>
         </section>
