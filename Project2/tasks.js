@@ -15,13 +15,15 @@ const medium = document.getElementById('medium');
 const large = document.getElementById('large');
 const energy_caption = document.getElementById('energy_caption');
 const task_title = document.getElementById('task_title');
+const category_select = document.getElementById('category_select');
 const task_desc = document.getElementById('task_desc');
 const number_tasks = document.getElementById('number_tasks');
+
 let energy = null;
+let category_amount = null;
 
 document.getElementById('energy_submit').addEventListener('click', function () {
     if (small.checked) {
-        energy_caption.textContent = `You picked the small chargebar`;
         energy = 250;
         console.log(`Energy amount associated with small: ${energy}`)
     } else if (medium.checked) {
@@ -33,6 +35,7 @@ document.getElementById('energy_submit').addEventListener('click', function () {
         energy = 750;
         console.log(`Energy amount associated with large: ${energy}`)
     }
+    energy_caption.textContent = `Current amount of energy: ${energy}`;
 });
 
 
@@ -42,10 +45,37 @@ task_submit.addEventListener('submit', ()=>{
 });
 
 task_submit.addEventListener('click', async function (event) {
-    if (task_title.value == '') {
-        console.log(`Pees`);
+    if (energy === null){
+        alert(`Select an energy bar first please!`);
+    } else if (task_title.value == '') {
+        alert(`Please enter a title`);
     } else if (task_desc.value == '') {
-        console.log(`Poops`);
+        alert(`Please enter a description`);
+    } else {
+        console.log(`You entered the title '${task_title.value}', selected category '${category_select.value}', and description '${task_desc.value}'`);
+        if (category_select.value == 'Food') {
+            category_amount = 25;
+            console.log(category_amount);
+        } else if (category_select.value == `Entertainment`){
+            category_amount = 50;
+            console.log(category_amount);
+        } else if (category_select.value == `Travel`){
+            category_amount = 75;
+            console.log(category_amount);
+        } else if (category_select.value == `Service`){
+            category_amount = 75;
+            console.log(category_amount);
+        } else if (category_select.value == `Errands`){
+            category_amount = 50;
+            console.log(category_amount);
+        }
+        if (category_amount <= energy){
+            console.log(`This task will be saved, there is enough energy left`);
+            energy -= category_amount;
+            console.log(`Energy left: ${energy}`);
+        } else {
+            console.log(`You do not have enough energy for this task, please choose a less extensive task or remove other tasks first`);
+        }
     }
     /* try {
         const docRef = await db.collection('tasks').add({
