@@ -88,11 +88,36 @@
             text-wrap: pretty;
         }
 
-        .warning{
-            color: rgb(19, 51, 194);
-            padding: 15px;
-            font-size: small;
-            display: none;
+        #energy_section{
+            background-color: rgb(255, 222, 73);
+            color: black;
+            box-shadow: darkgoldenrod 0px 5px;
+        }
+
+        article{
+            background-color: honeydew;
+            border: 2px solid;
+            box-sizing: border-box;
+            margin: 15px;
+        }
+
+        article > p {
+            padding: 20px;
+        }
+        article > h3 {
+            padding: 20px;
+        }
+        
+        article > button {
+            margin: 15px;
+        }
+
+        article > span{
+            border: 2px solid;
+            border-radius: 25px;
+            background-color: rgba(238, 138, 176, 0.76);
+            padding: 5px;
+            margin: 5px;
         }
     </style>
 </head>
@@ -112,9 +137,12 @@
                 <input type="radio" id="medium" name="charge">Medium<br>
                 <input type="radio" id="large" name="charge">Large<br>
                 <button type="button" id="energy_submit">Submit your energy</button>
+                <button type="button" id="refresh">Refresh current energy</button>
             </form>
         </section>
-        <p id="energy_caption">Current energy unspecified</p>
+        <section id="energy_section">
+            <p id="energy_caption">Current energy unspecified</p>
+        </section>
         <section id="tasks_sec">
             <h2>Add tasks</h2>
             <form action="#">
@@ -134,7 +162,7 @@
             </form>
         </section>
         <section id="saved_tasks_secs">
-            <h2>Saved tasks</h2>
+            <h2>Saved tasks [DELETE BUTTON IS CURRENTLY BROKEN]</h2>
             <p id="number_tasks">0 tasks saved.</p>
         </section>
     </main>
